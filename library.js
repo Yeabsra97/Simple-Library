@@ -9,10 +9,11 @@ addBookBtn.addEventListener("click", ()=>{
     newBook.style.display = "block";
 })
 
-function Book(title, author, numberOfPages){
+function Book(title, author, numberOfPages, readStatus){
     this.title = title;
     this.author = author;
     this.numberOfPages = numberOfPages;
+    this.readStatus = readStatus;
 }
 
 add.addEventListener("click", ()=>{
@@ -20,8 +21,9 @@ add.addEventListener("click", ()=>{
     const author = document.getElementById("author").value;
     let number = document.getElementById("number").value;
     number = parseInt(number);
+    const isRead = document.getElementById("isRead").checked;
 
-    const book = new Book(bookTitle, author, number);
+    const book = new Book(bookTitle, author, number, isRead);
     const id = crypto.randomUUID();
     book.id = id;
     addBook(book);
@@ -40,12 +42,20 @@ function display(book){
             <p> Author: ${book.author}</p>
             <p> Pages: ${book.numberOfPages} </p>
             <button class="deleteBtn" > Detele </button>
-            <button class = "read" >Read</button>`   
+            <button class = "read" ></button>`   
 
             const deleteBtn = div.querySelector(".deleteBtn");
             deleteBtn.addEventListener("click", () => {
                 deleteBook(div, book)
             } );
+
+            const read = div.querySelector(".read");
+            read.textContent = book.readStatus? "Read" : "Unread";
+
+            read.addEventListener("click", ()=>{
+                book.readStatus = !book.readStatus;          
+                read.textContent = book.readStatus ? "Read" : "Unread"; 
+            })
 
     div.className = "bookCard";
     libraryBooks.append(div);

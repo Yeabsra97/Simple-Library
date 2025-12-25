@@ -28,6 +28,36 @@ add.addEventListener("click", ()=>{
 })
 
 function addBook(book){
-    display(book);
     library.push(book);
+    display(book);
 }
+
+const libraryBooks = document.querySelector(".libraryBooks");
+
+function display(book){
+    let div = document.createElement("div");
+    div.innerHTML = ` <h3> ${book.title} </h3>
+            <p> Author: ${book.author}</p>
+            <p> Pages: ${book.numberOfPages} </p>
+            <button class="deleteBtn" > Detele </button>
+            <button class = "read" >Read</button>`   
+
+            const deleteBtn = div.querySelector(".deleteBtn");
+            deleteBtn.addEventListener("click", () => {
+                deleteBook(div, book)
+            } );
+
+    div.className = "bookCard";
+    libraryBooks.append(div);
+}
+
+function deleteBook(div, book){
+        const id = book.id;
+        const index = library.findIndex(book => book.id === id);
+        library.splice(index, 1);
+        div.remove();
+}
+
+cancel.addEventListener("click", ()=>{
+    newBook.style.display = "none";
+})

@@ -8,7 +8,27 @@
     <link rel="stylesheet" href="./library.css">
 </head>
 <body>
+    <div class="container">
+        <h1>Books</h1>
+        <button id="addBookBtn" class="addBookBtn">Add New Book</button>
+    </div>
+
+
+    <div class="newBook" id="newBook" style="display: none;" >
+        <input type="text" placeholder="Book Title" id="bookTitle" class="bookTitle">
+        <input type="text"  placeholder="Author" id="author" class="author">
+        <input type="number" placeholder="Numbe of Pages" class="number" id="number">
+
+        <button class="add" id="add">Add</button>
+        <button class="add" id="add">Cancel</button>
+
+        <input type="checkbox"  id="isRead" class="isRead">
+
+    </div>
     
+    <div class="libraryBooks">
+
+    </div>
 
     <script src="./library.js"></script>
 </body>

@@ -42,8 +42,8 @@ function display(book){
             <p> Author: ${book.author}</p>
             <p> Pages: ${book.numberOfPages} </p>
             <div class = "buttonContainer"> 
-                <button class = "read" ></button>
-                <button class="deleteBtn" > Remove </button>
+                <button type="button" class = "read" ></button>
+                <button type="button" class="deleteBtn" > Remove </button>
              </div>`   
 
             const deleteBtn = div.querySelector(".deleteBtn");

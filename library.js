@@ -1,13 +1,7 @@
-
 const library = [];
-const addBookBtn = document.getElementById("addBookBtn");
 const newBook = document.getElementById("newBook")
 const add = document.getElementById("add");
 const cancel = document.getElementById("cancel");
-
-addBookBtn.addEventListener("click", ()=>{
-    newBook.style.display = "block";
-})
 
 function Book(title, author, numberOfPages, readStatus){
     this.title = title;
@@ -27,6 +21,12 @@ add.addEventListener("click", ()=>{
     const id = crypto.randomUUID();
     book.id = id;
     addBook(book);
+
+    document.getElementById("bookTitle").value = "";
+    document.getElementById("author").value = "";
+    document.getElementById("number").value = "";
+    document.getElementById("isRead").checked = false;
+
 })
 
 function addBook(book){
@@ -41,21 +41,17 @@ function display(book){
     div.innerHTML = ` <h3> ${book.title} </h3>
             <p> Author: ${book.author}</p>
             <p> Pages: ${book.numberOfPages} </p>
-            <button class="deleteBtn" > Detele </button>
-            <button class = "read" ></button>`   
+            <div class = "buttonContainer"> 
+                <button class = "read" ></button>
+                <button class="deleteBtn" > Remove </button>
+             </div>`   
 
             const deleteBtn = div.querySelector(".deleteBtn");
-            deleteBtn.addEventListener("click", () => {
-                deleteBook(div, book)
-            } );
+            deleteBtn.addEventListener("click", () => {deleteBook(div, book)} );
 
             const read = div.querySelector(".read");
             read.textContent = book.readStatus? "Read" : "Unread";
-
-            read.addEventListener("click", ()=>{
-                book.readStatus = !book.readStatus;          
-                read.textContent = book.readStatus ? "Read" : "Unread"; 
-            })
+            read.addEventListener("click", () => {readBook(book, read)} );
 
     div.className = "bookCard";
     libraryBooks.append(div);
@@ -68,6 +64,8 @@ function deleteBook(div, book){
         div.remove();
 }
 
-cancel.addEventListener("click", ()=>{
-    newBook.style.display = "none";
-})
+function readBook(book, read){
+    book.readStatus = !book.readStatus;          
+    read.textContent = book.readStatus ? "Read" : "Unread"; 
+}
+

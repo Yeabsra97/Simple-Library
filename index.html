@@ -10,20 +10,21 @@
 <body>
     <div class="container">
         <h1>Books</h1>
-        <button id="addBookBtn" class="addBookBtn">Add New Book</button>
     </div>
 
 
-    <div class="newBook" id="newBook" style="display: none;" >
+    <div class="newBook" id="newBook">
+
         <input type="text" placeholder="Book Title" id="bookTitle" class="bookTitle">
         <input type="text"  placeholder="Author" id="author" class="author">
-        <input type="number" placeholder="Numbe of Pages" class="number" id="number">
+        <input type="number" placeholder="Pages" class="number" id="number" >
 
+        <div>
+            <input type="checkbox"  id="isRead" class="isRead" name="isRead">
+            <label for="isRead">Read</label>
+        </div>
         <button class="add" id="add">Add</button>
-        <button class="cancel" id="cancel">Cancel</button>
-
-        <label for="isRead">Read</label>
-        <input type="checkbox"  id="isRead" class="isRead" name="isRead">
+        
 
     </div>
     
